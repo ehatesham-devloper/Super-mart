@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ProductController;
 use App\Http\Controllers\homeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -66,6 +67,35 @@ Route::prefix('admin')
         // Delete category
         Route::delete('categories/{id}', [CategoryController::class, 'destroy'])
             ->name('categories.destroy');
+
+        // Products routes
+        Route::get('products', [ProductController::class, 'index'])
+            ->name('products.index');
+
+        Route::get('products/create', [ProductController::class, 'create'])
+            ->name('products.create');
+
+        Route::post('products', [ProductController::class, 'store'])
+            ->name('products.store');
+
+        // Delete product image - MUST be before generic {id} routes
+        Route::delete('products/images/{id}', [ProductController::class, 'deleteImage'])
+            ->name('products.deleteImage');
+
+        Route::get('products/{id}/edit', [ProductController::class, 'edit'])
+            ->name('products.edit');
+
+        Route::put('products/{id}', [ProductController::class, 'update'])
+            ->name('products.update');
+
+        Route::delete('products/{id}', [ProductController::class, 'destroy'])
+            ->name('products.destroy');
+
+
+            Route::get('/orders', [OrderController::class, 'index'])->name('orders.index');
+Route::get('/orders/{id}', [OrderController::class, 'show'])->name('orders.show');
+Route::post('/orders/{id}/status', [OrderController::class, 'updateStatus'])->name('orders.updateStatus');
+Route::post('/orders/{id}/payment-status', [OrderController::class, 'updatePaymentStatus'])->name('orders.updatePaymentStatus');
 
     });
 
